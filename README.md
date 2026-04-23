@@ -128,8 +128,8 @@ Grant **Accessibility** permission to your terminal app in System Settings, then
 ### Message is pasted in the wrong place
 Claude Desktop must be the active frontmost window when the timer fires. Do not hide or minimize it.
 
-### Menu bar shows "AI: Idle" even though a job is running
-The menu bar reads `~/Library/Application Support/AI Auto Continue/status.json`. If you launched the job from a different user account or after moving the binary, the path may differ. Restart the menu bar helper.
+### Menu bar shows "CAC: Idle" even though a job is running
+The menu bar reads `~/Library/Application Support/Claude Auto Continue/status.json`. If you launched the job from a different user account or after moving the binary, the path may differ. Restart the menu bar helper.
 
 ## Uninstall
 

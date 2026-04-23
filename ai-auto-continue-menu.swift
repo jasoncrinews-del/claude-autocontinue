@@ -5,14 +5,14 @@ final class StatusMonitorApp: NSObject, NSApplicationDelegate {
     private let statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
     private let menu = NSMenu()
     private var timer: Timer?
-    private let statusFile = NSString(string: "~/Library/Application Support/AI Auto Continue/status.json").expandingTildeInPath
+    private let statusFile = NSString(string: "~/Library/Application Support/Claude Auto Continue/status.json").expandingTildeInPath
     private let logsDir = NSString(string: "~/Library/Logs").expandingTildeInPath
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         NSApp.setActivationPolicy(.accessory)
 
         if let button = statusItem.button {
-            button.title = "AI: Idle"
+            button.title = "CAC: Idle"
         }
 
         statusItem.menu = menu
@@ -41,7 +41,7 @@ final class StatusMonitorApp: NSObject, NSApplicationDelegate {
     private func updateTitle(with payload: [String: Any]?) {
         guard let button = statusItem.button else { return }
         guard let payload else {
-            button.title = "AI: Idle"
+            button.title = "CAC: Idle"
             return
         }
 
@@ -51,20 +51,20 @@ final class StatusMonitorApp: NSObject, NSApplicationDelegate {
         switch state {
         case "scheduled":
             if !next.isEmpty {
-                button.title = "AI: \(shortTime(next))"
+                button.title = "CAC: \(shortTime(next))"
             } else {
-                button.title = "AI: Waiting"
+                button.title = "CAC: Waiting"
             }
         case "running":
-            button.title = "AI: Running"
+            button.title = "CAC: Running"
         case "attempt_finished":
-            button.title = "AI: Sent"
+            button.title = "CAC: Sent"
         case "attempt_failed":
-            button.title = "AI: Failed"
+            button.title = "CAC: Failed"
         case "completed":
-            button.title = "AI: Done"
+            button.title = "CAC: Done"
         default:
-            button.title = "AI: \(state.capitalized)"
+            button.title = "CAC: \(state.capitalized)"
         }
     }
 

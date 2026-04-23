@@ -13,7 +13,7 @@ REPEAT_COUNT=1
 SUBMIT=1
 DRY_RUN=0
 USE_CAFFEINATE=1
-STATUS_DIR="$HOME/Library/Application Support/AI Auto Continue"
+STATUS_DIR="$HOME/Library/Application Support/Claude Auto Continue"
 STATUS_FILE="$STATUS_DIR/status.json"
 HISTORY_FILE="$STATUS_DIR/history.log"
 
@@ -376,7 +376,7 @@ else
 fi
 log "Message: $MESSAGE"
 write_status "scheduled" "Waiting for the first resume attempt." "$FIRST_ATTEMPT_TS" "$(date -r "$FIRST_ATTEMPT_TS" '+%Y-%m-%d %H:%M:%S')"
-notify "AI Auto Continue" "Scheduled for $(date -r "$FIRST_ATTEMPT_TS" '+%H:%M:%S') on $APP_NAME."
+notify "Claude Auto Continue" "Scheduled for $(date -r "$FIRST_ATTEMPT_TS" '+%H:%M:%S') on $APP_NAME."
 
 if (( DRY_RUN == 1 )); then
   log "Dry run enabled; nothing will be sent."
@@ -390,16 +390,16 @@ attempt=1
 while (( attempt <= REPEAT_COUNT )); do
   log "Running resume attempt $attempt/$REPEAT_COUNT"
   write_status "running" "Running resume attempt $attempt/$REPEAT_COUNT."
-  notify "AI Auto Continue" "Running attempt $attempt/$REPEAT_COUNT for $APP_NAME."
+  notify "Claude Auto Continue" "Running attempt $attempt/$REPEAT_COUNT for $APP_NAME."
 
   if resume_once; then
     log "Resume attempt $attempt finished."
     write_status "attempt_finished" "Resume attempt $attempt/$REPEAT_COUNT finished."
-    notify "AI Auto Continue" "Attempt $attempt/$REPEAT_COUNT finished for $APP_NAME."
+    notify "Claude Auto Continue" "Attempt $attempt/$REPEAT_COUNT finished for $APP_NAME."
   else
     log "Resume attempt $attempt failed."
     write_status "attempt_failed" "Resume attempt $attempt/$REPEAT_COUNT failed."
-    notify "AI Auto Continue" "Attempt $attempt/$REPEAT_COUNT failed for $APP_NAME."
+    notify "Claude Auto Continue" "Attempt $attempt/$REPEAT_COUNT failed for $APP_NAME."
   fi
 
   if (( attempt < REPEAT_COUNT )); then
@@ -413,4 +413,4 @@ done
 
 log "All scheduled resume attempts completed."
 write_status "completed" "All scheduled resume attempts completed."
-notify "AI Auto Continue" "All scheduled attempts completed for $APP_NAME."
+notify "Claude Auto Continue" "All scheduled attempts completed for $APP_NAME."
