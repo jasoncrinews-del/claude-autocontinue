@@ -1,0 +1,16 @@
+# Build artifacts
+window-ocr
+ai-auto-continue-menu
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# macOS
+.DS_Store
+
+# Editor backups
+*~
+*.swp
+*.swo
